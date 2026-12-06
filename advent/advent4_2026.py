@@ -1,60 +1,66 @@
-
-def x_in_y(substr, str):
-    for ll in range(len(substr)):
-        if substr[ll] != '?' and substr[ll] != str[ll]:
-            return False
-    return True
-
 with open('advent4_2026.txt', 'r') as file:
     advent = file.read().splitlines()
 
-    colors = ['r', 'o', 'y', 'g', 'b', 'v']
+    lets_go = True
+    part1 = False
+    if not lets_go:
+        advent = [
+            'rgbrgbrgbr', # 3
+            '?rv', # 2
+            'o??v???y', # 5
+            '??bg?v??', # 4
+            '??b?????', # 1
+            '???' # 1
+            ]
 
-    lets_go = False
-
-    part1 = True
-    if part1:
-        if not lets_go:
+        if not part1:
             advent = [
-                'rgbrgbrgbr', # 3
-                #'?rv', # 2
-                #'o??v???y', # 5
-                #'??bg?v??', # 4
-                #'??b?????', # 1
-                #'???' # 1
-                ]
+                'rro??',
+                '?g',
+                '?g???',
+                '??r?????',
+                '??g?',
+                '??',
+                'y?v?o',
+                '???v',
+                '?g??',
+                '?y??v?or',
+                '????r?o',
+                '??',
+                '?????',
+                '?r??v?r'
+            ]
+    if not part1:
+        newvent = ['']
+        for ad in advent:
+            newvent[0] += ad
+        advent = newvent
 
-        total = 0
-        for barcode in advent:
-            print('barcode =', barcode)
-            build = ''
-            done = False
-            for ll in range(len(barcode)):
-                if not done:
-                    if barcode[ll] != '?':
-                        build += barcode[ll]
-                        print('build =', build)
-                        expand = build * ((len(barcode) // len(build)) + 1)
-                        print('expand =', expand)
-                        if x_in_y(barcode, expand):
-                            print('len(build) =', len(build))
-                            total += len(build)
-                            done = True
-                    else:
-                        old_build = build
-                        for color in colors:
-                            build = old_build + color
-                            print('build =', build)
-                            expand = build * ((len(barcode) // len(build)) + 1)
-                            print('expand =', expand)
-                            if x_in_y(barcode, expand):
-                                print('len(build) =', len(build))
-                                total += len(build)
-                                done = True
-                        build = old_build
+    total = 0
+
+    for barcode in advent:
+        done = False
+        for num_buckets in range(len(barcode)):
+            if done == False:
+                num_buckets += 1
+                buckets = [barcode[ii::num_buckets] for ii in range(num_buckets)]
+                for bb in range(len(buckets)):
+                    buckets[bb] = ''.join(dict.fromkeys(buckets[bb]))
+                    if '?' in buckets[bb]:
+                        buckets[bb] = buckets[bb].replace('?', '')
+                buckets = [x if x != '' else 'x' for x in buckets]
+                if len(buckets) == len([x for x in buckets if len(x) == 1]):
+                    done = True
+                    total += len(buckets)
+
+
 
 
         print('total =', total)
+
+
+
+
 
 
 
