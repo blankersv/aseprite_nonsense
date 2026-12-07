@@ -13,7 +13,7 @@ def get_endpoints(line):
 with open('advent7_2026.txt', 'r') as file:
     advent = file.read().splitlines()
 
-practice = False
+practice = True
 
 if practice:
     advent = [
@@ -29,7 +29,6 @@ if practice:
 
 # Part 1
 found_coords = {}
-
 while 'SHOVEL' not in found_coords:
     for line in advent:
         if get_loc(line) not in found_coords:
@@ -44,13 +43,28 @@ while 'SHOVEL' not in found_coords:
                 if end1 in found_coords and end2 in found_coords:
                     found_coords[get_loc(line)] = [(found_coords[end1][0] + found_coords[end2][0]) // 2,
                                                    (found_coords[end1][1] + found_coords[end2][1]) // 2]
-
-print('SHOVEL at', found_coords[goal])
+print('SHOVEL at', found_coords['SHOVEL'])
 
 # Part 2
 # The above process doesn't work switching 'SHOVEL' for 'X', just infinitely loops, since 'X' could be on the right-hand
 # side of some equation. Instead, we should make a matrix equation, using only the locations that we need to in order to
 # solve for 'X', and then solve that
+need_to_include = set('X')
+have_included = set()
+unchanged = True
+
+while unchanged:
+    for line in advent:
+        for need in need_to_include:
+            if need in line:
+                if 'at' in line:
+                    pass
+                elif 'from' in line:
+                    pass
+                elif 'between' in line:
+                    pass
+
+
 
 
 
