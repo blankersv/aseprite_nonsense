@@ -8,7 +8,6 @@ if real_thing:
 else:
     seed = 'abcde'
     password_start = 60
-    password_start = 100000000000060
     password_length = 8
 
 
@@ -20,7 +19,9 @@ while len(current_password) < password_start + password_length:
 
 print('Password =', current_password[password_start-1:password_start+password_length-1])
 
-
+for ll in range(len(current_password)):
+    if current_password[ll] == 'a':
+        print(ll)
 
 
 
