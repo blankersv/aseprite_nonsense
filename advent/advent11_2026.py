@@ -1,93 +1,44 @@
-import networkx as nx
-from networkx.algorithms.shortest_paths.generic import shortest_path
-
-with open('advent10_2026.txt', 'r') as file:
+with open('advent11_2026.txt', 'r') as file:
     advent = file.read().splitlines()
 
 warmup = False
 
 if warmup:
     advent = [
-        '###################',
-        '#@#...#@....#@....#',
-        '#.#.#.#.###.#.#####',
-        '#...#.#.#.#.#.#...#',
-        '#.#####.#.#.#.#.#.#',
-        '#....S#...#S#...#S#',
-        '###################',
-        '',
-        '#########################',
-        '#@..#.#@....#@..#.#@....#',
-        '#.###.#.#####.#.#.#####.#',
-        '#.....#.#...#.#.#.#.#...#',
-        '#####.#.#.###.###.#.#.###',
-        '#....S#....S#....S#....S#',
-        '#########################',
-        '',
-        '#########################',
-        '#@..#...#@....#.#@......#',
-        '#.#.#.#.#.#####.#.#.#####',
-        '#.#...#.#.#.....#.#.....#',
-        '#.#######.#.###.#.#####.#',
-        '#...#...#.#...#.#.#...#.#',
-        '#.#.#.###.###.#.#.###.#.#',
-        '#.#....S#.....#S#...#..S#',
-        '#########################'
+        'acc = acc + 48 if acc < 460',
+        'acc = 1538 - acc',
+        'acc = 2109 - acc if acc > 1055',
+        'acc = acc + 513',
+        'acc = acc + -8 if acc > 1554',
+        'acc = 3937 - acc',
+        'acc = 4773 - acc if acc > 2385',
+        'acc = acc + 1 if acc > 2380',
+        'acc = 4765 - acc if acc < 2382',
+        'acc = acc + -1 if acc < 2384',
+        'acc = 4769 - acc if acc < 2385',
+        'acc = acc + -359'
     ]
 
-advents = [[] for ii in range(advent.count('') + 1)]
-
-aa = 0
+acc = 2026
 for line in advent:
-    if line != '':
-        advents[aa].append(line)
+    if '>' in line:
+        if acc > int(line[line.index('>')+2:]):
+            if '+' in line:
+                acc += int(line[line.index('+')+2:line.index('i')-1])
+            else:
+                acc = int(line[6:line.index('i')-7]) - acc
+    elif '<' in line:
+        if acc < int(line[line.index('<')+2:]):
+            if '+' in line:
+                acc += int(line[line.index('+')+2:line.index('i')-1])
+            else:
+                acc = int(line[6:line.index('i')-7]) - acc
     else:
-        aa += 1
+        if '+' in line:
+            acc += int(line[line.index('+')+2:])
+        else:
+            acc = int(line[6:-6]) - acc
 
-mult_total = 1
-for ad in advents:
-    ad_total = 0
-    at_poses = []
-    s_poses = []
-
-    graph = nx.Graph()
-    for rr in range(1, len(ad)-1):
-        for cc in range(1, len(ad[0])-1):
-            if ad[rr][cc] != '#':
-                if ad[rr][cc] == '@':
-                    at_poses.append((rr, cc))
-                if ad[rr][cc] == 'S':
-                    s_poses.append((rr, cc))
-                if ad[rr-1][cc] != '#':
-                    graph.add_edge((rr, cc), (rr-1, cc))
-                if ad[rr][cc-1] != '#':
-                    graph.add_edge((rr, cc), (rr, cc-1))
-                if ad[rr+1][cc] != '#':
-                    graph.add_edge((rr, cc), (rr+1, cc))
-                if ad[rr][cc+1] != '#':
-                    graph.add_edge((rr, cc), (rr, cc+1))
-    for atat in range(len(at_poses)):
-        ad_total += len(nx.shortest_path(graph, source=at_poses[atat], target=s_poses[atat]))-1
-    mult_total *= ad_total
-
-print(mult_total)
-
-
-
-
-# # Part 1
-# print('Part 1:')
-# for ID in edge_dict:
-#     match = 0
-#     for corner in corners:
-#         if len(nx.shortest_path(edge_graph, source=ID, target=corner)) == int(len(edge_dict)**0.5):
-#             match += 1
-#     if match == 4:
-#         print('center ID =', ID)
-#
-
-
-
-
+print(acc)
 
 
